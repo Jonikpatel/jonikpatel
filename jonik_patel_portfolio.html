@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jonik Patel — Data Analyst Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --bg: #10161B;
+    --surface: #171F26;
+    --surface-2: #1E2830;
+    --line: #2A3841;
+    --text: #E7EDF0;
+    --muted: #8FA3AD;
+    --amber: #E8A33D;
+    --teal: #57B8AC;
+    --radius: 3px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--amber); color:#10161B; }
+
+  a{ color:inherit; text-decoration:none; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:0 28px; }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:20;
+    background:rgba(16,22,27,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  header .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:56px;
+  }
+  .brand{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px; letter-spacing:0.02em;}
+  .brand span{ color:var(--amber); }
+  nav ul{ display:flex; gap:26px; list-style:none; }
+  nav a{ font-size:13px; color:var(--muted); font-family:'JetBrains Mono',monospace; transition:color .15s; }
+  nav a:hover{ color:var(--amber); }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding:76px 0 56px; border-bottom:1px solid var(--line); }
+  .prompt-line{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--teal);
+    margin-bottom:18px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .prompt-line::before{ content:"›"; color:var(--amber); }
+  .cursor{
+    display:inline-block; width:8px; height:16px; background:var(--amber);
+    animation:blink 1.1s steps(1) infinite; margin-left:2px; vertical-align:-2px;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(34px, 5vw, 54px);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    margin-bottom:16px;
+  }
+  h1 em{ font-style:normal; color:var(--amber); }
+
+  .subhead{
+    color:var(--muted);
+    font-size:16px;
+    max-width:600px;
+    margin-bottom:28px;
+  }
+
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px 22px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .hero-meta a:hover{ color:var(--amber); }
+  .dot{ color:var(--line); }
+
+  /* ---------- Section labels ---------- */
+  .section{ padding:56px 0; border-bottom:1px solid var(--line); }
+  .section:last-of-type{ border-bottom:none; }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--amber);
+    letter-spacing:0.08em;
+    margin-bottom:8px;
+  }
+  .section h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:26px;
+    font-weight:600;
+    margin-bottom:24px;
+  }
+
+  /* ---------- Schema-style skill table ---------- */
+  .schema{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .schema-head{
+    display:grid; grid-template-columns: 220px 1fr;
+    background:var(--surface-2);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--muted);
+    text-transform:uppercase; letter-spacing:0.05em;
+    padding:10px 20px;
+    border-bottom:1px solid var(--line);
+  }
+  .schema-row{
+    display:grid; grid-template-columns: 220px 1fr;
+    padding:14px 20px;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+  }
+  .schema-row:last-child{ border-bottom:none; }
+  .schema-row .field{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--teal);
+    font-weight:500;
+    font-size:13px;
+  }
+  .schema-row .val{ color:var(--text); }
+  .schema-row .val .tag{
+    display:inline-block;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    padding:2px 8px;
+    border-radius:2px;
+    margin:2px 6px 2px 0;
+  }
+
+  /* ---------- Experience ---------- */
+  .exp-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-left:3px solid var(--amber);
+    border-radius:var(--radius);
+    padding:26px 26px 22px;
+    margin-bottom:18px;
+  }
+  .exp-title{ font-family:'Space Grotesk',sans-serif; font-size:18px; font-weight:600; }
+  .exp-org{ color:var(--amber); font-family:'JetBrains Mono',monospace; font-size:13px; margin-bottom:14px; }
+  .exp-card ul{ padding-left:18px; color:var(--muted); font-size:14.5px; }
+  .exp-card li{ margin-bottom:8px; }
+  .exp-card li::marker{ color:var(--teal); }
+  .exp-projects{
+    display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;
+  }
+  .exp-projects span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--teal);
+    border:1px solid var(--line);
+    padding:4px 10px;
+    border-radius:20px;
+  }
+
+  /* ---------- Project grid ---------- */
+  .projects{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+  .proj-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    transition:border-color .15s, transform .15s;
+  }
+  .proj-card:hover{ border-color:var(--amber); transform:translateY(-2px); }
+  .proj-name{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16.5px; margin-bottom:6px; }
+  .proj-desc{ color:var(--muted); font-size:13.8px; margin-bottom:14px; }
+  .proj-stack{ display:flex; flex-wrap:wrap; gap:6px; }
+  .proj-stack span{
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--muted);
+    border:1px solid var(--line); padding:3px 8px; border-radius:2px;
+  }
+
+  /* ---------- Certifications ---------- */
+  .certs{ display:flex; flex-direction:column; gap:0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+  .cert-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:14px 20px; border-bottom:1px solid var(--line);
+    background:var(--surface);
+    font-size:14px;
+  }
+  .cert-row:last-child{ border-bottom:none; }
+  .cert-row .cert-date{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); white-space:nowrap; margin-left:20px;}
+  .cert-row .cert-name{ font-weight:500; }
+  .cert-row .cert-issuer{ color:var(--muted); font-size:12.5px; }
+
+  /* ---------- Footer / contact ---------- */
+  footer{ padding:56px 0 70px; text-align:center; }
+  footer .eyebrow{ text-align:center; }
+  footer h2{ font-family:'Space Grotesk',sans-serif; font-size:28px; margin-bottom:14px; }
+  footer p{ color:var(--muted); max-width:480px; margin:0 auto 26px; }
+  .contact-links{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+  .contact-links a{
+    font-family:'JetBrains Mono',monospace; font-size:13px;
+    border:1px solid var(--line); padding:10px 18px; border-radius:2px;
+    color:var(--text); transition:all .15s;
+  }
+  .contact-links a:hover{ border-color:var(--amber); color:var(--amber); }
+  .contact-links a.primary{ background:var(--amber); color:#10161B; border-color:var(--amber); font-weight:600;}
+  .contact-links a.primary:hover{ color:#10161B; opacity:.9;}
+
+  @media (max-width:600px){
+    .schema-head, .schema-row{ grid-template-columns: 120px 1fr; }
+    nav ul{ gap:14px; }
+    nav a{ font-size:11.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">jonik<span>.</span>patel</div>
+    <nav>
+      <ul>
+        <li><a href="#experience">experience</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#certs">certifications</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="prompt-line">SELECT * FROM analysts WHERE curiosity = true<span class="cursor"></span></div>
+    <h1>Jonik Patel<br>builds <em>reliable</em> data,<br>not just dashboards.</h1>
+    <p class="subhead">Data Analyst with dual master's training (MIS &amp; MBA), grounded in SQL, data modeling, and BI development — turning fragmented operational data into decision-ready reporting.</p>
+    <div class="hero-meta">
+      <span>Harrodsburg, KY <span class="dot">·</span> Open to relocation</span>
+      <span class="dot">|</span>
+      <a href="mailto:patejoniknkd@outlook.com">patejoniknkd@outlook.com</a>
+      <span class="dot">|</span>
+      <a href="https://linkedin.com/in/patel-jonik-91006717a" target="_blank" rel="noopener">linkedin.com/in/patel-jonik-91006717a</a>
+      <span class="dot">|</span>
+      <a href="https://github.com/jonikpatel" target="_blank" rel="noopener">github.com/jonikpatel</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">// core_skills</div>
+    <h2>Toolkit</h2>
+    <div class="schema">
+      <div class="schema-head"><div>column</div><div>values</div></div>
+      <div class="schema-row">
+        <div class="field">languages</div>
+        <div class="val"><span class="tag">SQL</span><span class="tag">DAX</span></div>
+      </div>
+      <div class="schema-row">
+        <div class="field">bi_platforms</div>
+        <div class="val"><span class="tag">Power BI</span><span class="tag">Power Query</span><span class="tag">Google BigQuery</span></div>
+      </div>
+      <div class="schema-row">
+        <div class="field">modeling</div>
+        <div class="val"><span class="tag">Star Schema</span><span class="tag">Fact / Dimension Design</span><span class="tag">Conceptual → Physical Modeling</span></div>
+      </div>
+      <div class="schema-row">
+        <div class="field">governance</div>
+        <div class="val"><span class="tag">Row-Level Security</span><span class="tag">PII Compliance</span><span class="tag">Data Quality Auditing</span></div>
+      </div>
+      <div class="schema-row">
+        <div class="field">workflow</div>
+        <div class="val"><span class="tag">Agile / Sprints</span><span class="tag">Stakeholder Reporting</span><span class="tag">AI-Assisted Analytics (Claude)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="eyebrow">// experience</div>
+    <h2>Where the data got real</h2>
+    <div class="exp-card">
+      <div class="exp-title">Data Analyst Intern</div>
+      <div class="exp-org">Kentucky Transportation Cabinet (KYTC)</div>
+      <ul>
+        <li>Built a 27-dataset integrated reporting system using star-schema modeling, anchored by a GeoKey bridge table unifying previously siloed transportation data.</li>
+        <li>Designed Power BI dashboards (DAX, Power Query) and BigQuery pipelines to support recurring operational reporting.</li>
+        <li>Implemented dynamic Row-Level Security and PII governance so each stakeholder group saw only appropriately scoped data.</li>
+        <li>Worked in Agile sprints, iterating dashboards directly against stakeholder feedback.</li>
+      </ul>
+      <div class="exp-projects">
+        <span>Transportation at a Glance</span>
+        <span>Equipment Downtime &amp; OMS Dashboard</span>
+        <span>Traffic Speed &amp; Recovery-Time Analytics</span>
+        <span>Kentucky Innovative Intersection Analytics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="eyebrow">// independent_projects</div>
+    <h2>Things built outside the day job</h2>
+    <div class="projects">
+      <div class="proj-card">
+        <div class="proj-name">RetailPulse</div>
+        <div class="proj-desc">Retail sales analytics pipeline with an interactive Streamlit dashboard for exploring trends and performance metrics.</div>
+        <div class="proj-stack"><span>Streamlit</span><span>Python</span><span>Analytics Pipeline</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-name">DataClean Pro Analyst Studio</div>
+        <div class="proj-desc">Single-file, browser-based data cleaning tool — profiles and cleans messy datasets with no server required.</div>
+        <div class="proj-stack"><span>Pyodide</span><span>DuckDB-WASM</span><span>In-browser</span></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-name">LuxStay AI Concierge</div>
+        <div class="proj-desc">AI-powered hotel concierge app with a guest-facing chat interface and a separate owner analytics dashboard.</div>
+        <div class="proj-stack"><span>Groq API</span><span>Dashboard</span><span>Applied AI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="certs">
+  <div class="wrap">
+    <div class="eyebrow">// certifications</div>
+    <h2>Continued learning</h2>
+    <div class="certs">
+      <div class="cert-row">
+        <div><div class="cert-name">SQL for Data Science</div><div class="cert-issuer">Simplilearn</div></div>
+        <div class="cert-date">APR 2026</div>
+      </div>
+      <div class="cert-row">
+        <div><div class="cert-name">Data Privacy Fundamentals</div><div class="cert-issuer">IBM</div></div>
+        <div class="cert-date">APR 2026</div>
+      </div>
+      <div class="cert-row">
+        <div><div class="cert-name">Data Processing and Visualisation</div><div class="cert-issuer">NASSCOM</div></div>
+        <div class="cert-date">JAN 2026</div>
+      </div>
+      <div class="cert-row">
+        <div><div class="cert-name">Business Analytics with Excel</div><div class="cert-issuer">Simplilearn</div></div>
+        <div class="cert-date">NOV 2024</div>
+      </div>
+      <div class="cert-row">
+        <div><div class="cert-name">Business Analysis &amp; Process Management</div><div class="cert-issuer">Coursera</div></div>
+        <div class="cert-date">MAR 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow">// contact</div>
+    <h2>Let's talk data.</h2>
+    <p>Open to Data Analyst, Business Analyst, BI Analyst, and Data Scientist roles across Kentucky, surrounding states, and remote.</p>
+    <div class="contact-links">
+      <a class="primary" href="mailto:patejoniknkd@outlook.com">Email me</a>
+      <a href="https://linkedin.com/in/patel-jonik-91006717a" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/jonikpatel" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
