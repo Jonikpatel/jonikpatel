@@ -2,388 +2,1028 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jonik Patel — Data Analyst Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jonik Patel — Analytics Portfolio</title>
+<meta name="description" content="Jonik Patel — Data Analyst &amp; Supply Chain Analytics Specialist. Fleet lifecycle, demand forecasting, inventory turnover. Kentucky, USA." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+/*
+  Design plan — "operations console"
+  Subject: an analytics portfolio that reads like a monitoring terminal —
+  uppercase mono labels, numbered sections, status readouts, hard 1px rules.
+  Color: ink #0B0E12 · panel #12161D · fg #E8EBE4 · green #5BE39B · amber #FFB454 · line #242B35
+  Type:  Archivo (display, 800-900, condensed feel) · IBM Plex Mono (everything else)
+  Layout: single column, 1100px, hard-ruled sections, 2-up card grids
+*/
+:root {
+  color-scheme: dark;
+  --bg: #0b0e12;
+  --bg-grid: rgba(232, 235, 228, 0.035);
+  --panel: #12161d;
+  --panel-2: #161b23;
+  --fg: #e8ebe4;
+  --dim: #8a93a3;
+  --line: #242b35;
+  --green: #5be39b;
+  --green-soft: rgba(91, 227, 155, 0.12);
+  --amber: #ffb454;
+  --amber-soft: rgba(255, 180, 84, 0.12);
+  --red: #ff6b6b;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --disp: "Archivo", "Arial Narrow", system-ui, sans-serif;
+}
 
-  :root{
-    --bg: #10161B;
-    --surface: #171F26;
-    --surface-2: #1E2830;
-    --line: #2A3841;
-    --text: #E7EDF0;
-    --muted: #8FA3AD;
-    --amber: #E8A33D;
-    --teal: #57B8AC;
-    --radius: 3px;
-  }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter', sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  ::selection{ background:var(--amber); color:#10161B; }
+body {
+  background: var(--bg);
+  background-image:
+    linear-gradient(var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--green); color: var(--bg); }
 
-  a{ color:inherit; text-decoration:none; }
-  .mono{ font-family:'JetBrains Mono', monospace; }
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
 
-  .wrap{ max-width:920px; margin:0 auto; padding:0 28px; }
+a { color: inherit; }
 
-  /* ---------- Nav ---------- */
-  header{
-    position:sticky; top:0; z-index:20;
-    background:rgba(16,22,27,0.88);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  header .wrap{
-    display:flex; align-items:center; justify-content:space-between;
-    height:56px;
-  }
-  .brand{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px; letter-spacing:0.02em;}
-  .brand span{ color:var(--amber); }
-  nav ul{ display:flex; gap:26px; list-style:none; }
-  nav a{ font-size:13px; color:var(--muted); font-family:'JetBrains Mono',monospace; transition:color .15s; }
-  nav a:hover{ color:var(--amber); }
+/* ============ ticker ============ */
+.ticker {
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--panel);
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tick 30s linear infinite;
+}
+.ticker-track span {
+  padding: 0.55rem 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.ticker-track span b { color: var(--green); font-weight: 600; }
+.ticker-track span .sep { color: var(--amber); padding: 0 0.9rem; }
+@keyframes tick { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
 
-  /* ---------- Hero ---------- */
-  .hero{ padding:76px 0 56px; border-bottom:1px solid var(--line); }
-  .prompt-line{
-    font-family:'JetBrains Mono',monospace;
-    font-size:13px;
-    color:var(--teal);
-    margin-bottom:18px;
-    display:flex; align-items:center; gap:8px;
-  }
-  .prompt-line::before{ content:"›"; color:var(--amber); }
-  .cursor{
-    display:inline-block; width:8px; height:16px; background:var(--amber);
-    animation:blink 1.1s steps(1) infinite; margin-left:2px; vertical-align:-2px;
-  }
-  @keyframes blink{ 50%{ opacity:0; } }
+/* ============ hero ============ */
+.hero {
+  padding-block: 4.2rem 3rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2.5rem;
+  align-items: end;
+}
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; align-items: start; padding-block: 3rem 2.2rem; }
+}
+.hero .tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.1rem;
+}
+.hero .tag .dot {
+  width: 8px; height: 8px;
+  background: var(--green);
+  box-shadow: 0 0 0 4px var(--green-soft);
+}
+.hero h1 {
+  font-family: var(--disp);
+  font-weight: 900;
+  font-size: clamp(3rem, 9vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+.hero h1 .caret {
+  color: var(--green);
+  font-family: var(--mono);
+  font-weight: 400;
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero h1 .caret { animation: none; } }
+.hero .role {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: clamp(1rem, 2.4vw, 1.35rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.7rem;
+}
+.hero .meta {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.hero .meta b { color: var(--amber); font-weight: 600; }
 
-  h1{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:700;
-    font-size:clamp(34px, 5vw, 54px);
-    line-height:1.05;
-    letter-spacing:-0.01em;
-    margin-bottom:16px;
-  }
-  h1 em{ font-style:normal; color:var(--amber); }
+.console {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 1.2rem 1.3rem;
+}
+.console h2 {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.console h2 i { color: var(--green); font-style: normal; }
+.console dl { font-size: 0.8rem; }
+.console dt {
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-top: 0.7rem;
+}
+.console dt:first-of-type { margin-top: 0; }
+.console dd { font-size: 0.85rem; color: var(--fg); word-break: break-word; }
+.console dd a {
+  text-decoration: none;
+  border-bottom: 1px dashed var(--line);
+}
+.console dd a:hover, .console dd a:focus-visible { color: var(--green); border-color: var(--green); }
 
-  .subhead{
-    color:var(--muted);
-    font-size:16px;
-    max-width:600px;
-    margin-bottom:28px;
-  }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--green);
+  border: 1px solid var(--green);
+  padding: 0.65rem 1.1rem;
+  cursor: pointer;
+}
+.btn:hover { background: transparent; color: var(--green); }
+.btn .arr { transition: transform 0.15s ease; }
+.btn:hover .arr { transform: translate(2px, 2px); }
 
-  .hero-meta{
-    display:flex; flex-wrap:wrap; gap:10px 22px;
-    font-family:'JetBrains Mono',monospace;
-    font-size:12.5px;
-    color:var(--muted);
-  }
-  .hero-meta a:hover{ color:var(--amber); }
-  .dot{ color:var(--line); }
+/* ============ sections ============ */
+section { padding-block: 3.2rem; border-top: 1px solid var(--line); }
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.8rem;
+}
+.sec-head .idx {
+  color: var(--green);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.sec-head h2 {
+  font-family: var(--disp);
+  font-weight: 800;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.sec-head .rule { flex: 1; height: 1px; background: var(--line); align-self: center; min-width: 40px; }
+.sec-head .meta {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+@media (max-width: 640px) { .sec-head .meta { display: none; } }
 
-  /* ---------- Section labels ---------- */
-  .section{ padding:56px 0; border-bottom:1px solid var(--line); }
-  .section:last-of-type{ border-bottom:none; }
-  .eyebrow{
-    font-family:'JetBrains Mono',monospace;
-    font-size:12px;
-    color:var(--amber);
-    letter-spacing:0.08em;
-    margin-bottom:8px;
-  }
-  .section h2{
-    font-family:'Space Grotesk',sans-serif;
-    font-size:26px;
-    font-weight:600;
-    margin-bottom:24px;
-  }
+/* 01 profile */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.2rem;
+  align-items: start;
+}
+@media (max-width: 820px) { .profile-grid { grid-template-columns: 1fr; } }
+.lede {
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3.4vw, 2.3rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.lede em { font-style: normal; color: var(--green); }
+.profile-grid p.sub {
+  font-size: 0.88rem;
+  color: var(--dim);
+  margin-top: 1rem;
+}
+.focus {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.focus-item {
+  padding: 1.1rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.focus-item:last-child { border-bottom: none; }
+.focus-item .no {
+  font-size: 0.68rem;
+  color: var(--amber);
+  letter-spacing: 0.16em;
+}
+.focus-item h3 {
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: 1.02rem;
+  text-transform: uppercase;
+  margin: 0.3rem 0 0.35rem;
+}
+.focus-item p { font-size: 0.82rem; color: var(--dim); }
 
-  /* ---------- Schema-style skill table ---------- */
-  .schema{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    overflow:hidden;
-  }
-  .schema-head{
-    display:grid; grid-template-columns: 220px 1fr;
-    background:var(--surface-2);
-    font-family:'JetBrains Mono',monospace;
-    font-size:11.5px;
-    color:var(--muted);
-    text-transform:uppercase; letter-spacing:0.05em;
-    padding:10px 20px;
-    border-bottom:1px solid var(--line);
-  }
-  .schema-row{
-    display:grid; grid-template-columns: 220px 1fr;
-    padding:14px 20px;
-    border-bottom:1px solid var(--line);
-    font-size:14px;
-  }
-  .schema-row:last-child{ border-bottom:none; }
-  .schema-row .field{
-    font-family:'JetBrains Mono',monospace;
-    color:var(--teal);
-    font-weight:500;
-    font-size:13px;
-  }
-  .schema-row .val{ color:var(--text); }
-  .schema-row .val .tag{
-    display:inline-block;
-    background:var(--surface-2);
-    border:1px solid var(--line);
-    color:var(--muted);
-    font-family:'JetBrains Mono',monospace;
-    font-size:11px;
-    padding:2px 8px;
-    border-radius:2px;
-    margin:2px 6px 2px 0;
-  }
+/* 02 career */
+.log {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.job {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 1.4rem;
+  padding: 1.5rem 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.job:last-child { border-bottom: none; }
+@media (max-width: 640px) { .job { grid-template-columns: 1fr; gap: 0.5rem; } }
+.job .dates {
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--fg);
+  font-weight: 600;
+  line-height: 2;
+}
+.job .loc {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+.job .loc .live {
+  color: var(--green);
+  border: 1px solid var(--green);
+  padding: 0.05rem 0.4rem;
+  margin-left: 0.5rem;
+  font-weight: 600;
+}
+.job h3 {
+  font-family: var(--disp);
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 0.25rem 0 0;
+}
+.job .org {
+  font-size: 0.78rem;
+  color: var(--amber);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.8rem;
+}
+.job ul {
+  list-style: none;
+  font-size: 0.84rem;
+  color: var(--dim);
+}
+.job ul li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-bottom: 0.45rem;
+}
+.job ul li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--green);
+}
+.job ul li strong { color: var(--fg); font-weight: 600; }
 
-  /* ---------- Experience ---------- */
-  .exp-card{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-left:3px solid var(--amber);
-    border-radius:var(--radius);
-    padding:26px 26px 22px;
-    margin-bottom:18px;
-  }
-  .exp-title{ font-family:'Space Grotesk',sans-serif; font-size:18px; font-weight:600; }
-  .exp-org{ color:var(--amber); font-family:'JetBrains Mono',monospace; font-size:13px; margin-bottom:14px; }
-  .exp-card ul{ padding-left:18px; color:var(--muted); font-size:14.5px; }
-  .exp-card li{ margin-bottom:8px; }
-  .exp-card li::marker{ color:var(--teal); }
-  .exp-projects{
-    display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;
-  }
-  .exp-projects span{
-    font-family:'JetBrains Mono',monospace;
-    font-size:11.5px;
-    color:var(--teal);
-    border:1px solid var(--line);
-    padding:4px 10px;
-    border-radius:20px;
-  }
+/* 03 work */
+.work-intro {
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  margin-bottom: 1.8rem;
+  text-wrap: balance;
+}
+.work-intro em { font-style: normal; color: var(--green); }
+.group-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin: 2.2rem 0 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.group-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.group-label b { color: var(--amber); font-weight: 600; }
 
-  /* ---------- Project grid ---------- */
-  .projects{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
-  .proj-card{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:22px;
-    transition:border-color .15s, transform .15s;
-  }
-  .proj-card:hover{ border-color:var(--amber); transform:translateY(-2px); }
-  .proj-name{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16.5px; margin-bottom:6px; }
-  .proj-desc{ color:var(--muted); font-size:13.8px; margin-bottom:14px; }
-  .proj-stack{ display:flex; flex-wrap:wrap; gap:6px; }
-  .proj-stack span{
-    font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--muted);
-    border:1px solid var(--line); padding:3px 8px; border-radius:2px;
-  }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+.card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  transition: border-color 0.15s ease;
+}
+.card:hover, .card:focus-within { border-color: var(--green); }
+.card .top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.card .top .no { color: var(--amber); }
+.card .top .cat { color: var(--dim); }
+.card h3 {
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: 1.08rem;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+}
+.card p { font-size: 0.83rem; color: var(--dim); flex: 1; }
+.tech-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tech {
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  border: 1px solid var(--green);
+  background: var(--green-soft);
+  padding: 0.15rem 0.5rem;
+  white-space: nowrap;
+}
+.tech.a { color: var(--amber); border-color: var(--amber); background: var(--amber-soft); }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  border-top: 1px dashed var(--line);
+  padding-top: 0.8rem;
+}
+.actions a {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  padding: 0.3rem 0.65rem;
+}
+.actions a:hover, .actions a:focus-visible { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+.actions a:hover .arr { transform: translate(1px, -1px); }
+.actions .arr { display: inline-block; }
 
-  /* ---------- Certifications ---------- */
-  .certs{ display:flex; flex-direction:column; gap:0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
-  .cert-row{
-    display:flex; justify-content:space-between; align-items:baseline;
-    padding:14px 20px; border-bottom:1px solid var(--line);
-    background:var(--surface);
-    font-size:14px;
-  }
-  .cert-row:last-child{ border-bottom:none; }
-  .cert-row .cert-date{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); white-space:nowrap; margin-left:20px;}
-  .cert-row .cert-name{ font-weight:500; }
-  .cert-row .cert-issuer{ color:var(--muted); font-size:12.5px; }
+/* 04 toolchain */
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+.tool-group {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 1.2rem 1.25rem;
+}
+.tool-group .no {
+  font-size: 0.7rem;
+  color: var(--amber);
+  letter-spacing: 0.16em;
+}
+.tool-group h3 {
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  margin: 0.25rem 0 0.9rem;
+}
+.tool-group .tech-row { flex-direction: column; align-items: flex-start; }
+.tool-group .tech {
+  width: 100%;
+  text-align: center;
+  padding: 0.55rem 0.5rem;
+  background: transparent;
+}
+.tool-group .tech:hover { background: var(--green-soft); }
 
-  /* ---------- Footer / contact ---------- */
-  footer{ padding:56px 0 70px; text-align:center; }
-  footer .eyebrow{ text-align:center; }
-  footer h2{ font-family:'Space Grotesk',sans-serif; font-size:28px; margin-bottom:14px; }
-  footer p{ color:var(--muted); max-width:480px; margin:0 auto 26px; }
-  .contact-links{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
-  .contact-links a{
-    font-family:'JetBrains Mono',monospace; font-size:13px;
-    border:1px solid var(--line); padding:10px 18px; border-radius:2px;
-    color:var(--text); transition:all .15s;
-  }
-  .contact-links a:hover{ border-color:var(--amber); color:var(--amber); }
-  .contact-links a.primary{ background:var(--amber); color:#10161B; border-color:var(--amber); font-weight:600;}
-  .contact-links a.primary:hover{ color:#10161B; opacity:.9;}
+/* 05 education */
+.edu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 640px) { .edu-grid { grid-template-columns: 1fr; } }
+.edu {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 1.3rem 1.35rem;
+}
+.edu .tier {
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.edu h3 {
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  margin: 0.35rem 0 0.3rem;
+}
+.edu .region { font-size: 0.78rem; color: var(--dim); }
 
-  @media (max-width:600px){
-    .schema-head, .schema-row{ grid-template-columns: 120px 1fr; }
-    nav ul{ gap:14px; }
-    nav a{ font-size:11.5px; }
+/* 06 details */
+.specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.spec {
+  padding: 1rem 1.2rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.spec dt {
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 0.3rem;
+}
+.spec dd { font-size: 0.88rem; font-weight: 600; }
+
+/* 07 contact */
+.contact h2.big {
+  font-family: var(--disp);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  max-width: 22ch;
+  margin-bottom: 1.8rem;
+}
+.contact h2.big em { font-style: normal; color: var(--green); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 640px) { .contact-grid { grid-template-columns: 1fr; } }
+.copy-row {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  overflow: hidden;
+}
+.copy-row .val {
+  flex: 1;
+  padding: 0.85rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.copy-row button {
+  border: none;
+  border-left: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0 1rem;
+  cursor: pointer;
+  min-width: 5.5rem;
+}
+.copy-row button:hover { background: var(--green); color: var(--bg); }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}
+
+/* footer */
+.footer {
+  border-top: 1px solid var(--line);
+  padding-block: 1.2rem 2.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.footer .st { color: var(--green); font-weight: 600; }
+.footer .copy { color: var(--dim); }
+
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+/* scroll reveal — JS-gated so content is always visible without it */
+.js .rev { opacity: 0; transform: translateY(10px); }
+.js .rev.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .rev { opacity: 1; transform: none; }
+}
+
+/* print */
+@media print {
+  :root {
+    --bg: #fff; --panel: #fff; --panel-2: #f4f4f2;
+    --fg: #111; --dim: #555; --line: #999;
+    --green: #0a6e46; --amber: #8a4a06;
+    --green-soft: rgba(10,110,70,0.08); --amber-soft: rgba(138,74,6,0.08);
+    color-scheme: light;
   }
+  body { background: #fff; background-image: none; }
+  .ticker, .copy-row button, .actions { display: none; }
+  section { padding-block: 1.4rem; }
+  .job, .card, .tool-group, .edu, .focus-item, .spec { break-inside: avoid; }
+  a { border-bottom: none; }
+}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <div class="brand">jonik<span>.</span>patel</div>
-    <nav>
-      <ul>
-        <li><a href="#experience">experience</a></li>
-        <li><a href="#projects">projects</a></li>
-        <li><a href="#certs">certifications</a></li>
-        <li><a href="#contact">contact</a></li>
-      </ul>
-    </nav>
+<!-- ============ ticker ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>
+      <b>Available for analyst roles</b><i class="sep">//</i>
+      Supply chain optimization<i class="sep">//</i>
+      Fleet lifecycle<i class="sep">//</i>
+      Demand forecasting<i class="sep">//</i>
+      Inventory turnover<i class="sep">//</i>
+      27 transportation datasets<i class="sep">//</i>
+      Frankfort · Kentucky<i class="sep">//</i>
+    </span>
+    <span>
+      <b>Available for analyst roles</b><i class="sep">//</i>
+      Supply chain optimization<i class="sep">//</i>
+      Fleet lifecycle<i class="sep">//</i>
+      Demand forecasting<i class="sep">//</i>
+      Inventory turnover<i class="sep">//</i>
+      27 transportation datasets<i class="sep">//</i>
+      Frankfort · Kentucky<i class="sep">//</i>
+    </span>
   </div>
-</header>
+</div>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="prompt-line">SELECT * FROM analysts WHERE curiosity = true<span class="cursor"></span></div>
-    <h1>Jonik Patel<br>builds <em>reliable</em> data,<br>not just dashboards.</h1>
-    <p class="subhead">Data Analyst with dual master's training (MIS &amp; MBA), grounded in SQL, data modeling, and BI development — turning fragmented operational data into decision-ready reporting.</p>
-    <div class="hero-meta">
-      <span>Harrodsburg, KY <span class="dot">·</span> Open to relocation</span>
-      <span class="dot">|</span>
-      <a href="mailto:patejoniknkd@outlook.com">patejoniknkd@outlook.com</a>
-      <span class="dot">|</span>
-      <a href="https://linkedin.com/in/patel-jonik-91006717a" target="_blank" rel="noopener">linkedin.com/in/patel-jonik-91006717a</a>
-      <span class="dot">|</span>
-      <a href="https://github.com/jonikpatel" target="_blank" rel="noopener">github.com/jonikpatel</a>
+<div class="wrap">
+
+  <!-- ============ hero ============ -->
+  <header class="hero">
+    <div>
+      <div class="tag"><span class="dot"></span>Analytics Portfolio · v2.6 · 2026</div>
+      <h1>Jonik Patel<span class="caret">_</span></h1>
+      <p class="role">Data Analyst &amp; Supply Chain Analytics Specialist</p>
+      <p class="meta">Kentucky, USA &nbsp;//&nbsp; <b>Remote / Hybrid / On-site</b></p>
     </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="eyebrow">// core_skills</div>
-    <h2>Toolkit</h2>
-    <div class="schema">
-      <div class="schema-head"><div>column</div><div>values</div></div>
-      <div class="schema-row">
-        <div class="field">languages</div>
-        <div class="val"><span class="tag">SQL</span><span class="tag">DAX</span></div>
-      </div>
-      <div class="schema-row">
-        <div class="field">bi_platforms</div>
-        <div class="val"><span class="tag">Power BI</span><span class="tag">Power Query</span><span class="tag">Google BigQuery</span></div>
-      </div>
-      <div class="schema-row">
-        <div class="field">modeling</div>
-        <div class="val"><span class="tag">Star Schema</span><span class="tag">Fact / Dimension Design</span><span class="tag">Conceptual → Physical Modeling</span></div>
-      </div>
-      <div class="schema-row">
-        <div class="field">governance</div>
-        <div class="val"><span class="tag">Row-Level Security</span><span class="tag">PII Compliance</span><span class="tag">Data Quality Auditing</span></div>
-      </div>
-      <div class="schema-row">
-        <div class="field">workflow</div>
-        <div class="val"><span class="tag">Agile / Sprints</span><span class="tag">Stakeholder Reporting</span><span class="tag">AI-Assisted Analytics (Claude)</span></div>
-      </div>
+    <div class="console">
+      <h2>Start a conversation <i>▮▮</i></h2>
+      <dl>
+        <dt>Email</dt>
+        <dd><span class="copy-target" id="email-value">pateljoniknkd@outlook.com</span></dd>
+        <dt>Phone</dt>
+        <dd><span class="copy-target" id="phone-value">(555) 123-4567</span></dd>
+        <dt>Links</dt>
+        <dd>
+          <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/jonikpatel" target="_blank" rel="noopener">LinkedIn</a> ·
+          <a href="https://orcid.org/" target="_blank" rel="noopener">ORCID</a>
+        </dd>
+      </dl>
+      <a class="btn" href="mailto:pateljoniknkd@outlook.com">Open an email <span class="arr">↘</span></a>
     </div>
-  </div>
-</section>
+  </header>
 
-<section class="section" id="experience">
-  <div class="wrap">
-    <div class="eyebrow">// experience</div>
-    <h2>Where the data got real</h2>
-    <div class="exp-card">
-      <div class="exp-title">Data Analyst Intern</div>
-      <div class="exp-org">Kentucky Transportation Cabinet (KYTC)</div>
-      <ul>
-        <li>Built a 27-dataset integrated reporting system using star-schema modeling, anchored by a GeoKey bridge table unifying previously siloed transportation data.</li>
-        <li>Designed Power BI dashboards (DAX, Power Query) and BigQuery pipelines to support recurring operational reporting.</li>
-        <li>Implemented dynamic Row-Level Security and PII governance so each stakeholder group saw only appropriately scoped data.</li>
-        <li>Worked in Agile sprints, iterating dashboards directly against stakeholder feedback.</li>
-      </ul>
-      <div class="exp-projects">
-        <span>Transportation at a Glance</span>
-        <span>Equipment Downtime &amp; OMS Dashboard</span>
-        <span>Traffic Speed &amp; Recovery-Time Analytics</span>
-        <span>Kentucky Innovative Intersection Analytics</span>
-      </div>
+  <!-- ============ 01 profile ============ -->
+  <section id="profile">
+    <div class="sec-head">
+      <span class="idx">01 /</span>
+      <h2>Profile</h2>
+      <div class="rule"></div>
+      <span class="meta">operational data → decisions</span>
     </div>
-  </div>
-</section>
-
-<section class="section" id="projects">
-  <div class="wrap">
-    <div class="eyebrow">// independent_projects</div>
-    <h2>Things built outside the day job</h2>
-    <div class="projects">
-      <div class="proj-card">
-        <div class="proj-name">RetailPulse</div>
-        <div class="proj-desc">Retail sales analytics pipeline with an interactive Streamlit dashboard for exploring trends and performance metrics.</div>
-        <div class="proj-stack"><span>Streamlit</span><span>Python</span><span>Analytics Pipeline</span></div>
+    <div class="profile-grid">
+      <div class="rev">
+        <p class="lede">Operational data, turned into <em>decisions</em>.</p>
+        <p class="sub">
+          Five years of connecting warehouse, vendor and fleet records to the numbers leadership
+          actually acts on. Detail-oriented Data Analyst with strong expertise in supply chain
+          analytics, inventory optimization, relational databases, and executive dashboarding —
+          from a statewide transportation portfolio to multi-region agri-distribution.
+        </p>
       </div>
-      <div class="proj-card">
-        <div class="proj-name">DataClean Pro Analyst Studio</div>
-        <div class="proj-desc">Single-file, browser-based data cleaning tool — profiles and cleans messy datasets with no server required.</div>
-        <div class="proj-stack"><span>Pyodide</span><span>DuckDB-WASM</span><span>In-browser</span></div>
-      </div>
-      <div class="proj-card">
-        <div class="proj-name">LuxStay AI Concierge</div>
-        <div class="proj-desc">AI-powered hotel concierge app with a guest-facing chat interface and a separate owner analytics dashboard.</div>
-        <div class="proj-stack"><span>Groq API</span><span>Dashboard</span><span>Applied AI</span></div>
+      <div class="focus">
+        <div class="focus-item rev">
+          <span class="no">F.01</span>
+          <h3>Inventory &amp; Demand Planning</h3>
+          <p>Seasonal index models and reorder thresholds that keep stock levels steady across multi-region distribution channels.</p>
+        </div>
+        <div class="focus-item rev">
+          <span class="no">F.02</span>
+          <h3>Unified Operational Reporting</h3>
+          <p>Disparate vendor, warehouse and fleet feeds consolidated into single reporting tables leadership can trust.</p>
+        </div>
+        <div class="focus-item rev">
+          <span class="no">F.03</span>
+          <h3>Executive Dashboarding</h3>
+          <p>Commercial performance, vendor lead times and logistics efficiency surfaced in dashboards built for decision-making.</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="certs">
-  <div class="wrap">
-    <div class="eyebrow">// certifications</div>
-    <h2>Continued learning</h2>
-    <div class="certs">
-      <div class="cert-row">
-        <div><div class="cert-name">SQL for Data Science</div><div class="cert-issuer">Simplilearn</div></div>
-        <div class="cert-date">APR 2026</div>
+  <!-- ============ 02 career ============ -->
+  <section id="career">
+    <div class="sec-head">
+      <span class="idx">02 /</span>
+      <h2>Career Log</h2>
+      <div class="rule"></div>
+      <span class="meta">public-sector fleet analytics · private-sector supply chain</span>
+    </div>
+    <div class="log">
+      <article class="job rev">
+        <div>
+          <div class="dates">SEP 2025 → APR 2026</div>
+          <div class="loc">Frankfort, KY · On-site <span class="live">Active</span></div>
+        </div>
+        <div>
+          <h3>Data Analytics Intern</h3>
+          <div class="org">KYTC — Commonwealth of Kentucky · Internship</div>
+          <ul>
+            <li>Designed and deployed <strong>enterprise Power BI dashboards</strong> integrating 27 transportation datasets into a unified reporting solution for statewide planning and operational analysis.</li>
+            <li>Built scalable <strong>star-schema data models</strong> using Power Query, DAX, and SQL transformations to improve reporting consistency and dashboard performance.</li>
+            <li>Developed <strong>SQL and BigQuery workflows</strong> to calculate equipment downtime metrics and monitor maintenance operations across statewide fleet systems.</li>
+            <li>Created KPI dashboards tracking out-of-service units, repair timelines, and operational performance to support maintenance decision-making.</li>
+            <li>Led <strong>data quality validation and anomaly investigation</strong> by reconciling BigQuery outputs with official OMS system reports.</li>
+            <li>Implemented <strong>Python and SQL analytics workflows</strong> to evaluate traffic recovery performance following roadway incidents and winter weather disruptions.</li>
+            <li>Identified and resolved critical <strong>route-milepoint data quality issues</strong> impacting statewide transportation analytics and spatial mapping accuracy.</li>
+            <li>Built interactive Power BI dashboards visualizing <strong>roadway intersection distributions</strong> by district, county, and infrastructure type using BigQuery datasets.</li>
+            <li>Collaborated with operational stakeholders and subject-matter experts to define business rules, reporting standards, and KPI logic.</li>
+            <li>Authored <strong>technical documentation</strong> covering ETL workflows, dashboard logic, reporting definitions, and data governance processes.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job rev">
+        <div>
+          <div class="dates">2021 → 2023</div>
+          <div class="loc">Gujarat, India</div>
+        </div>
+        <div>
+          <h3>Supply Chain &amp; Data Analyst</h3>
+          <div class="org">Jaivini Agrotech</div>
+          <ul>
+            <li>Managed <strong>end-to-end inventory turnover, reorder thresholds, and stock valuation</strong> across multi-region distribution channels.</li>
+            <li>Developed <strong>seasonal demand forecasting models</strong> using historical sales ratios and monthly index coefficients to prevent stockouts and overstocking.</li>
+            <li>Consolidated inconsistent vendor and warehouse transaction logs into a <strong>single universal product database</strong> in Excel and SQL.</li>
+            <li>Designed interactive <strong>executive dashboards</strong> tracking commercial performance, vendor lead times, and logistics efficiency.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 03 selected work ============ -->
+  <section id="work">
+    <div class="sec-head">
+      <span class="idx">03 /</span>
+      <h2>Selected Work</h2>
+      <div class="rule"></div>
+      <span class="meta">featured builds · live systems</span>
+    </div>
+    <p class="work-intro">Builds that replaced scattered stock spreadsheets and agency silos with <em>one system</em> — and one number per KPI.</p>
+
+    <div class="group-label"><b>Featured</b> Project 01 / Inventory</div>
+    <div class="cards">
+      <article class="card rev" style="grid-column: 1 / -1;">
+        <div class="top"><span class="no">P.01</span><span class="cat">SQL / Excel · Jaivini Agrotech</span></div>
+        <h3>Inventory Turnover &amp; Seasonal Forecasting System</h3>
+        <p>
+          A warehouse stock system built to connect turnover, reorder alerts and vendor performance
+          in one place. Relational schema plus a dynamic Excel workbook tracking stock levels via
+          PivotTables; inventory-aging health buckets and seasonal index calculations optimize
+          procurement cycles.
+        </p>
+        <div class="tech-row"><span class="tech">SQL</span><span class="tech">Advanced Excel</span><span class="tech">PivotTables</span><span class="tech a">Forecasting</span></div>
+      </article>
+    </div>
+
+    <div class="group-label"><b>Live</b> Commonwealth of Kentucky · TRAK — Transportation At A Glance</div>
+    <div class="cards">
+      <article class="card rev">
+        <div class="top"><span class="no">T.01</span><span class="cat">TRAK / Statewide Snapshot</span></div>
+        <h3>Transportation At A Glance</h3>
+        <p>Statewide snapshot of Kentucky's transportation system, unifying 27 datasets into a single Power BI report for planning and operational analysis.</p>
+        <div class="tech-row"><span class="tech">Power BI</span><span class="tech">BigQuery</span><span class="tech">DAX</span></div>
+        <div class="actions"><a href="https://trak.kytc.ky.gov" target="_blank" rel="noopener">Live dashboard <span class="arr">↗</span></a></div>
+      </article>
+      <article class="card rev">
+        <div class="top"><span class="no">T.02</span><span class="cat">TRAK / Innovative Intersections</span></div>
+        <h3>Innovative Intersections</h3>
+        <p>Interactive report mapping innovative intersection treatments by district, county and infrastructure type, built on BigQuery datasets.</p>
+        <div class="tech-row"><span class="tech">Power BI</span><span class="tech">BigQuery</span><span class="tech">Data Modeling</span></div>
+        <div class="actions"><a href="https://trak.kytc.ky.gov" target="_blank" rel="noopener">Live dashboard <span class="arr">↗</span></a></div>
+      </article>
+      <article class="card rev">
+        <div class="top"><span class="no">T.03</span><span class="cat">TRAK / Equipment &amp; Facilities</span></div>
+        <h3>Equipment &amp; Facilities</h3>
+        <p>Fleet equipment reporting on out-of-service units, repair timelines and downtime metrics across statewide maintenance operations.</p>
+        <div class="tech-row"><span class="tech">Power BI</span><span class="tech">SQL</span><span class="tech">DAX</span></div>
+        <div class="actions"><a href="https://trak.kytc.ky.gov" target="_blank" rel="noopener">Live dashboard <span class="arr">↗</span></a></div>
+      </article>
+      <article class="card rev">
+        <div class="top"><span class="no">T.04</span><span class="cat">Analytics / Traffic Recovery</span></div>
+        <h3>Traffic Recovery Analytics</h3>
+        <p>Python and SQL workflows measuring how quickly traffic volumes recover after roadway incidents and winter weather disruptions.</p>
+        <div class="tech-row"><span class="tech">Python</span><span class="tech">SQL</span><span class="tech">BigQuery</span><span class="tech a">Internal analysis</span></div>
+      </article>
+    </div>
+
+    <div class="group-label"><b>More</b> From GitHub</div>
+    <div class="cards">
+      <article class="card rev">
+        <div class="top"><span class="no">G.01</span><span class="cat">GitHub / Fleet-Equipment-Analytics</span></div>
+        <h3>Fleet Equipment Analytics</h3>
+        <p>Maintenance analytics across 600 units, 10 districts and 7 equipment types. Equipment, work-order, status-log and parts data loaded into DuckDB for availability, downtime and cost-per-unit KPIs, with a data-quality pass and a PDF executive report.</p>
+        <div class="tech-row"><span class="tech">Python</span><span class="tech">DuckDB</span><span class="tech">SQL</span></div>
+        <!-- TODO: add repository + report URLs -->
+        <div class="actions"><a href="#">Code <span class="arr">↗</span></a></div>
+      </article>
+      <article class="card rev">
+        <div class="top"><span class="no">G.02</span><span class="cat">GitHub / RetailPulse2</span></div>
+        <h3>RetailPulse: Demand Forecasting</h3>
+        <p>End-to-end e-commerce analytics: exploratory analysis, hypothesis testing, RFM customer segmentation, and SARIMA plus XGBoost demand forecasting, wrapped in an interactive Streamlit dashboard.</p>
+        <div class="tech-row"><span class="tech">Python</span><span class="tech">Pandas</span><span class="tech">Streamlit</span><span class="tech">Scikit-learn</span></div>
+        <!-- TODO: add repository + demo URLs -->
+        <div class="actions"><a href="#">Code <span class="arr">↗</span></a><a href="#">Live demo <span class="arr">↗</span></a></div>
+      </article>
+      <article class="card rev">
+        <div class="top"><span class="no">G.03</span><span class="cat">GitHub / DataClean-Pro</span></div>
+        <h3>DataClean Pro</h3>
+        <p>A browser-based cleaning studio where every ML step is real Python via Pyodide: KNN, MICE and random-forest imputation, Isolation Forest outlier detection, PCA, and SQL through DuckDB-WASM.</p>
+        <div class="tech-row"><span class="tech">Pyodide</span><span class="tech">Scikit-learn</span><span class="tech">DuckDB-WASM</span></div>
+        <!-- TODO: add repository + demo URLs -->
+        <div class="actions"><a href="#">Code <span class="arr">↗</span></a><a href="#">Live demo <span class="arr">↗</span></a></div>
+      </article>
+      <article class="card rev">
+        <div class="top"><span class="no">G.04</span><span class="cat">GitHub / K12-Data-Standards-Simulator</span></div>
+        <h3>K-12 Data Standards Simulator</h3>
+        <p>Multi-district reporting model with a conformed star schema across enrollment, attendance and assessment grains, a published data dictionary, and simulated row-level security for district versus state roles.</p>
+        <div class="tech-row"><span class="tech">SQL</span><span class="tech">Data Modeling</span><span class="tech">Streamlit</span></div>
+        <!-- TODO: add repository + demo URLs -->
+        <div class="actions"><a href="#">Code <span class="arr">↗</span></a><a href="#">Live demo <span class="arr">↗</span></a></div>
+      </article>
+      <article class="card rev">
+        <div class="top"><span class="no">G.05</span><span class="cat">GitHub / Realtime-Dashboard</span></div>
+        <h3>Real-Time Business Dashboard</h3>
+        <p>Interactive KPI dashboard with instant filtering by date, region and category, tracking total sales, average order value and regional performance through Plotly charts.</p>
+        <div class="tech-row"><span class="tech">Python</span><span class="tech">Streamlit</span><span class="tech">Plotly</span></div>
+        <!-- TODO: add repository + demo URLs -->
+        <div class="actions"><a href="#">Code <span class="arr">↗</span></a><a href="#">Live demo <span class="arr">↗</span></a></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 04 toolchain ============ -->
+  <section id="toolchain">
+    <div class="sec-head">
+      <span class="idx">04 /</span>
+      <h2>Toolchain</h2>
+      <div class="rule"></div>
+      <span class="meta">grouped by what each stack delivers</span>
+    </div>
+    <div class="tools">
+      <div class="tool-group rev">
+        <span class="no">01</span>
+        <h3>Data &amp; Query</h3>
+        <div class="tech-row">
+          <span class="tech">SQL</span>
+          <span class="tech">Python</span>
+          <span class="tech">Data Modeling</span>
+          <span class="tech">ETL &amp; Data Cleaning</span>
+        </div>
       </div>
-      <div class="cert-row">
-        <div><div class="cert-name">Data Privacy Fundamentals</div><div class="cert-issuer">IBM</div></div>
-        <div class="cert-date">APR 2026</div>
+      <div class="tool-group rev">
+        <span class="no">02</span>
+        <h3>Visualization</h3>
+        <div class="tech-row">
+          <span class="tech">Power BI</span>
+          <span class="tech">Tableau</span>
+          <span class="tech">KPI Reporting</span>
+        </div>
       </div>
-      <div class="cert-row">
-        <div><div class="cert-name">Data Processing and Visualisation</div><div class="cert-issuer">NASSCOM</div></div>
-        <div class="cert-date">JAN 2026</div>
-      </div>
-      <div class="cert-row">
-        <div><div class="cert-name">Business Analytics with Excel</div><div class="cert-issuer">Simplilearn</div></div>
-        <div class="cert-date">NOV 2024</div>
-      </div>
-      <div class="cert-row">
-        <div><div class="cert-name">Business Analysis &amp; Process Management</div><div class="cert-issuer">Coursera</div></div>
-        <div class="cert-date">MAR 2024</div>
+      <div class="tool-group rev">
+        <span class="no">03</span>
+        <h3>Spreadsheet &amp; Forecasting</h3>
+        <div class="tech-row">
+          <span class="tech">Advanced Excel</span>
+          <span class="tech">PivotTables</span>
+          <span class="tech">Inventory Forecasting</span>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer id="contact">
-  <div class="wrap">
-    <div class="eyebrow">// contact</div>
-    <h2>Let's talk data.</h2>
-    <p>Open to Data Analyst, Business Analyst, BI Analyst, and Data Scientist roles across Kentucky, surrounding states, and remote.</p>
+  <!-- ============ 05 education ============ -->
+  <section id="education">
+    <div class="sec-head">
+      <span class="idx">05 /</span>
+      <h2>Education</h2>
+      <div class="rule"></div>
+      <span class="meta">formal training</span>
+    </div>
+    <div class="edu-grid">
+      <div class="edu rev">
+        <span class="tier">Graduate</span>
+        <h3>M.S. in Management Information Systems</h3>
+        <span class="region">Midway University · United States</span>
+      </div>
+      <div class="edu rev">
+        <span class="tier">Undergraduate</span>
+        <h3>Bachelor's Degree</h3>
+        <span class="region">Gujarat, India</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 details ============ -->
+  <section id="details">
+    <div class="sec-head">
+      <span class="idx">06 /</span>
+      <h2>Details</h2>
+      <div class="rule"></div>
+      <span class="meta">operator profile — quick reference</span>
+    </div>
+    <dl class="specs rev">
+      <div class="spec"><dt>Full name</dt><dd>Jonik Patel</dd></div>
+      <div class="spec"><dt>Work mode</dt><dd>Remote / Hybrid / On-site</dd></div>
+      <div class="spec"><dt>Focus</dt><dd>Supply chain &amp; operations analytics</dd></div>
+      <div class="spec"><dt>Base</dt><dd>Kentucky, USA</dd></div>
+      <div class="spec"><dt>Languages</dt><dd>English, Gujarati, Hindi</dd></div>
+      <div class="spec"><dt>Status</dt><dd>Open to analyst roles</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============ 07 contact ============ -->
+  <section id="contact" class="contact">
+    <div class="sec-head">
+      <span class="idx">07 /</span>
+      <h2>Contact</h2>
+      <div class="rule"></div>
+      <span class="meta">channels</span>
+    </div>
+    <h2 class="big rev">Let's talk about the <em>data you can't see clearly yet</em>.</h2>
+    <p class="sub" style="font-size:0.88rem;color:var(--dim);max-width:58ch;margin-bottom:1.6rem;">
+      Open to data analyst and supply chain analytics roles. Available across
+      remote / hybrid / on-site arrangements from Kentucky, USA.
+    </p>
+    <div class="contact-grid">
+      <div class="copy-row">
+        <span class="val" id="email-value-2">pateljoniknkd@outlook.com</span>
+        <button data-copy="pateljoniknkd@outlook.com" data-target="email-value-2">Copy</button>
+      </div>
+      <div class="copy-row">
+        <span class="val" id="phone-value-2">(555) 123-4567</span>
+        <button data-copy="(555) 123-4567" data-target="phone-value-2">Copy</button>
+      </div>
+    </div>
     <div class="contact-links">
-      <a class="primary" href="mailto:patejoniknkd@outlook.com">Email me</a>
-      <a href="https://linkedin.com/in/patel-jonik-91006717a" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/jonikpatel" target="_blank" rel="noopener">GitHub</a>
+      <a class="tech" style="text-decoration:none;padding:0.45rem 0.9rem;" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="tech" style="text-decoration:none;padding:0.45rem 0.9rem;" href="https://www.linkedin.com/in/jonikpatel" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="tech a" style="text-decoration:none;padding:0.45rem 0.9rem;" href="https://orcid.org/" target="_blank" rel="noopener">ORCID ↗</a>
     </div>
-  </div>
-</footer>
+  </section>
+
+  <!-- ============ footer ============ -->
+  <footer class="footer">
+    <span><span class="st">● System status: Active</span> &nbsp;//&nbsp; Location: Kentucky_USA &nbsp;//&nbsp; Last updated: 2026-12-11</span>
+    <span class="copy">© 2026 Jonik Patel</span>
+  </footer>
+
+</div>
+
+<script>
+document.documentElement.classList.add("js");
+
+/* copy buttons — clipboard with select-text fallback */
+document.querySelectorAll("[data-copy]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var text = btn.dataset.copy;
+    var done = function (ok) {
+      btn.textContent = ok ? "Copied ✓" : "Selected";
+      setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () {
+        selectText(btn.getAttribute("data-target"));
+        done(false);
+      });
+    } else {
+      selectText(btn.getAttribute("data-target"));
+      done(false);
+    }
+  });
+});
+
+function selectText(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var range = document.createRange();
+  range.selectNodeContents(el);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+/* scroll reveal (progressive: content is visible without JS) */
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".rev").forEach(function (el) { io.observe(el); });
+} else {
+  document.querySelectorAll(".rev").forEach(function (el) { el.classList.add("in"); });
+}
+</script>
 
 </body>
 </html>
